@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hon. Dr. Thomas Winsum Anabah - Garu Constituency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Royal Progress -->
+    <!-- Application Structure Plan: The website is structured as a single-page portfolio with distinct, scrollable sections. The information architecture is designed for a direct and clear user experience, starting with an impactful Hero section, followed by a detailed "About" section. The core "Achievements" are presented using a dynamic tabbed interface, which allows the user to switch between different thematic categories (Education, Healthcare, etc.) without leaving the page. This structure was chosen to logically group similar content, prevent information overload, and provide a quick way for users to find what interests them most. A dedicated "Key Stats" section with a chart visually summarizes a key achievement area, adding a data-driven element. -->
+    <!-- Visualization & Content Choices: 
+        - Hero & About: Report Info -> MP's name, title, and bio, Goal -> Inform, Presentation -> Prominent text blocks with a photo, Interaction -> None, Justification -> Establishes immediate trust and credibility.
+        - Tabbed Achievements: Report Info -> Detailed achievements in various sectors, Goal -> Organize & Inform, Presentation -> A tabbed content area with buttons, Interaction -> Clicking a button dynamically reveals the content for that category, Justification -> This is the central interactive element, allowing users to efficiently browse different areas of work without a complex navigation system.
+        - Key Stats Chart: Report Info -> Quantitative data on student scholarships, Goal -> Visualize progress, Presentation -> A bar chart using Chart.js, Interaction -> Hover to show tooltips, Justification -> A chart makes numerical data more digestible and visually demonstrates the impact of a program. The bar chart is a clear way to show growth over time.
+        - All content blocks are designed for clarity and a professional tone, breaking down complex information into digestible paragraphs.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .active-tab {
+            border-bottom: 3px solid;
+            border-color: #049327;
+            color: #049327;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-green-900 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6 flex items-center justify-between">
+            <h1 class="text-xl md:text-2xl font-bold">Hon. Dr. Thomas W. Anabah</h1>
+            <nav>
+                <ul class="flex space-x-4 md:space-x-6">
+                    <li><a href="#about" class="hover:text-blue-300 transition-colors duration-300">About</a></li>
+                    <li><a href="#achievements" class="hover:text-blue-300 transition-colors duration-300">Achievements</a></li>
+                    <li><a href="#stats" class="hover:text-blue-300 transition-colors duration-300">Stats</a></li>
+                    <li><a href="#contact" class="hover:text-blue-300 transition-colors duration-300">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <!-- Hero Section -->
+        <section class="container mx-auto px-4 mb-16 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden mb-6 border-4 border-white shadow-xl">
+                    <img src="c:\Users\user\Desktop\DR.THOMAS ANABAH.jpg" alt="Hon. Dr. Thomas Winsum Anabah" class="w-full h-full object-cover">
+                </div>
+                <p class="text-xl md:text-2xl font-semibold text-gray-700">Member of Parliament, Garu Constituency</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container mx-auto px-4 mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-bold mb-4 text-center">About Hon. Dr. Thomas W. Anabah</h2>
+                <div class="md:flex md:space-x-8">
+                    <p class="mb-4 md:w-1/2">
+                        Hon. Dr. Thomas Winsum Anabah is a dedicated public servant and a visionary leader committed to the progress and prosperity of the Garu Constituency. His tenure as Member of Parliament has been marked by a relentless pursuit of development, focusing on key sectors that directly impact the lives of his constituents. From improving access to quality education to modernizing healthcare facilities and infrastructure, his work is a testament to his unwavering commitment to a better future for Garu.
+                    </p>
+                    <p class="md:w-1/2">
+                        Prior to his political career, Dr. Anabah was a distinguished professional in community development, giving him a deep understanding of the challenges and opportunities facing the district. This background has equipped him with the skills to address constituent needs with practical, impactful, and sustainable solutions. He believes in a collaborative approach, working with local leaders, community groups, and national bodies to ensure every project serves the public good.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="container mx-auto px-4 mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                <h2 class="text-3xl font-bold mb-6 text-center">Achievements in Focus</h2>
+                
+                <div class="flex justify-center mb-6 border-b-2 border-gray-200">
+                    <button id="tab-education" class="tab-btn py-2 px-4 md:px-6 font-semibold text-gray-600 hover:text-blue-600 transition-colors duration-200 active-tab">Education</button>
+                    <button id="tab-healthcare" class="tab-btn py-2 px-4 md:px-6 font-semibold text-gray-600 hover:text-blue-600 transition-colors duration-200">Healthcare</button>
+                    <button id="tab-infrastructure" class="tab-btn py-2 px-4 md:px-6 font-semibold text-gray-600 hover:text-blue-600 transition-colors duration-200">Infrastructure</button>
+                    <button id="tab-community" class="tab-btn py-2 px-4 md:px-6 font-semibold text-gray-600 hover:text-blue-600 transition-colors duration-200">Community Dev.</button>
+                </div>
+
+                <div id="content-education" class="tab-content space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">🎓</span> New Classroom Blocks
+                        </h3>
+                        <p>Secured funding for the construction of a new 6-unit classroom block at Garu Senior High School, providing a modern learning environment for hundreds of students. This project addresses the critical need for improved educational infrastructure in the constituency.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">📚</span> Student Scholarship Program
+                        </h3>
+                        <p>Initiated a scholarship program that has supported over 200 tertiary students from the Garu Constituency, ensuring access to higher education for deserving youth. The program covers tuition and provides stipends for educational materials.</p>
+                    </div>
+                </div>
+
+                <div id="content-healthcare" class="tab-content hidden space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">🏥</span> Medical Equipment Donation
+                        </h3>
+                        
+                        <p>Facilitated the donation of state-of-the-art medical equipment to the Garu District Hospital, including ultrasound scanners and patient monitoring systems. This has significantly enhanced the hospital's capacity to provide advanced care to the community.</p>
+                        <img src="Ambulance.jpg" alt="Ambulance Donation" class="my-4 rounded-md shadow-md">
+                        <p>Donated a fully-equipped ambulance to the Garu District Hospital, dramatically improving emergency response capabilities and ensuring timely medical care for constituents in critical situations.</p>
+                    </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">❤️</span> Free Health Screening
+                        </h3>
+                        <p>Led a free medical screening and health education campaign in various communities across the district. The campaign provided critical screenings for conditions like hypertension and diabetes and raised awareness about preventative healthcare practices.</p>
+                    </div>
+                </div>
+
+                <div id="content-infrastructure" class="tab-content hidden space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">🛣️</span> Road Rehabilitation
+                        </h3>
+                        <p>Successfully lobbied for the rehabilitation of the Garu-Tempane road, significantly improving transportation links and facilitating the movement of goods and services within the constituency. The project has reduced travel time and enhanced road safety.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">💧</span> Solar-Powered Boreholes
+                        </h3>
+                        <p>Spearheaded the installation of solar-powered boreholes in five remote communities. This initiative has provided reliable access to clean drinking water, improving public health and reducing the daily burden on residents, especially women and children.</p>
+                    </div>
+                </div>
+
+                <div id="content-community" class="tab-content hidden space-y-6">
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">🤝</span> Youth Entrepreneurship Fund
+                        </h3>
+                        <p>Launched the 'Garu Youth Entrepreneurship Fund' to provide seed funding and business development training to young entrepreneurs in the district. The fund aims to stimulate local economic growth and create sustainable employment opportunities.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-2 flex items-center">
+                            <span class="mr-2 text-xl">🌾</span> Farmers' Support Program
+                        </h3>
+                        <p>Organized annual farmers' support programs, distributing free seeds, fertilizers, and modern farming tools to local farmers. The initiative aims to boost agricultural productivity and ensure food security for the constituency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Stats Section -->
+        <section id="stats" class="container mx-auto px-4 mb-16">
+            <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg text-center">
+                <h2 class="text-3xl font-bold mb-4">Key Stats: Education</h2>
+                <p class="max-w-2xl mx-auto mb-8 text-gray-700">
+                    A visual representation of the growth in the Student Scholarship Program, showing the number of students who have received support over the years.
+                </p>
+                <div class="chart-container w-full max-w-2xl mx-auto h-80 md:h-96">
+                    <canvas id="scholarshipChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="container mx-auto px-4">
+            <div class="bg-blue-900 text-white p-8 md:p-12 rounded-lg shadow-lg text-center">
+                <h2 class="text-3xl font-bold mb-4">Contact Hon. Dr. Anabah</h2>
+                <p class="max-w-2xl mx-auto mb-6">
+                    For inquiries, collaborations, or to learn more about the initiatives, please reach out via the official channels.
+                </p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-blue-300 hover:text-white transition-colors duration-300">
+                        <span class="text-3xl">📧</span>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition-colors duration-300">
+                        <span class="text-3xl">📞</span>
+                    </a>
+                    <a href="#" class="text-blue-300 hover:text-white transition-colors duration-300">
+                        <span class="text-3xl">📱</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-200 text-gray-600 py-4 mt-12">
+        <div class="container mx-auto text-center text-sm">
+            &copy; 2024 Hon. Dr. Thomas W. Anabah. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active-tab'));
+                    button.classList.add('active-tab');
+
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    const targetId = button.id.replace('tab-', 'content-');
+                    document.getElementById(targetId).classList.remove('hidden');
+                });
+            });
+
+            // Chart Data
+            const chartData = {
+                labels: ['2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Students Supported',
+                    data: [50, 85, 120, 150],
+                    backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            const chartConfig = {
+                type: 'bar',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: '#fff',
+                            borderWidth: 1,
+                            cornerRadius: 4,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Students: ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const myChart = new Chart(
+                document.getElementById('scholarshipChart'),
+                chartConfig
+            );
+        });
+    </script>
+</body>
+</html>
